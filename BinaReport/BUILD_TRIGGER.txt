@@ -1,0 +1,1 @@
+Trigger the Bina Report APK build workflow.
