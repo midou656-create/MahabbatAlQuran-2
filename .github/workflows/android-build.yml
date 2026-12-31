@@ -22,6 +22,9 @@ jobs:
           gradle-version: '8.9'
       - name: Extract Android project
         run: unzip -o SiteEngineerPro-Android-Source.zip
+      - name: Align Java and Kotlin JVM targets
+        run: |
+          printf '\n\ntasks.withType<org.gradle.api.tasks.compile.JavaCompile>().configureEach {\n    sourceCompatibility = "17"\n    targetCompatibility = "17"\n}\n' >> SiteEngineerPro/app/build.gradle.kts
       - name: Build debug APK
         run: gradle --no-daemon -p SiteEngineerPro :app:assembleDebug
       - uses: actions/upload-artifact@v4
